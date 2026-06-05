@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grant Intelligence Platform — Scoping Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#07091A;min-height:100vh;}
+  body{font-family:'DM Sans',system-ui,sans-serif;color:#CBD5E1;padding:48px 28px 64px;}
+  body.noscroll{overflow:hidden;}
+
+  /* ── background ─── */
+  .bg{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(20,184,166,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(20,184,166,.028) 1px,transparent 1px);background-size:52px 52px;}
+  .bg-glow{position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse at top,rgba(20,184,166,.09) 0%,transparent 60%);}
+  .bg-glow2{position:absolute;bottom:-200px;right:-100px;width:600px;height:500px;background:radial-gradient(ellipse,rgba(59,130,246,.06) 0%,transparent 60%);}
+
+  .wrap{position:relative;z-index:1;max-width:880px;margin:0 auto;}
+
+  /* ── hub header ─── */
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#2DD4BF;background:rgba(20,184,166,.08);border:1px solid rgba(20,184,166,.22);border-radius:99px;padding:5px 16px;margin-bottom:20px;}
+  .bdot{width:6px;height:6px;border-radius:50%;background:#14B8A6;}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+  .bdot{animation:pulse 2s ease-in-out infinite;}
+  .hub-hd{text-align:center;margin-bottom:30px;}
+  h1{font-family:'Syne',sans-serif;font-size:38px;font-weight:800;color:#F8FAFC;letter-spacing:-.035em;line-height:1.05;margin-bottom:14px;}
+  .hub-hd .sub{font-size:15px;color:#94A3B8;font-weight:300;line-height:1.7;max-width:560px;margin:0 auto;}
+  .hub-hd .sub b{color:#CBD5E1;font-weight:500;}
+
+  /* ── concept band ─── */
+  .concept{background:rgba(255,255,255,.018);border:1px solid rgba(255,255,255,.05);border-radius:18px;padding:24px 26px;margin-bottom:34px;}
+  .concept .clabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#5EEAD4;margin-bottom:10px;}
+  .concept p{font-size:14px;color:#94A3B8;font-weight:300;line-height:1.7;}
+  .concept p b{color:#CBD5E1;font-weight:500;}
+  .funnel{display:flex;align-items:stretch;gap:7px;margin-top:18px;flex-wrap:wrap;}
+  .fstep{flex:1;min-width:104px;background:rgba(255,255,255,.024);border:1px solid rgba(255,255,255,.065);border-radius:11px;padding:13px 10px;text-align:center;}
+  .fstep i{font-size:18px;color:#2DD4BF;margin-bottom:6px;display:block;}
+  .fstep .fn{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#334155;margin-bottom:5px;}
+  .fstep .ft{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:600;color:#E2E8F0;line-height:1.25;}
+  .fchev{display:flex;align-items:center;color:rgba(20,184,166,.4);font-size:15px;}
+
+  /* ── journey grid ─── */
+  .jlabel{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#64748B;margin-bottom:16px;text-align:center;}
+  .journey{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .jcard{cursor:pointer;background:rgba(255,255,255,.024);border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:22px 20px;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;position:relative;overflow:hidden;}
+  .jcard:hover{transform:translateY(-4px);border-color:var(--ac,rgba(20,184,166,.4));background:rgba(255,255,255,.04);box-shadow:0 12px 36px rgba(0,0,0,.4);}
+  .jcard::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--ac,#14B8A6);opacity:.5;}
+  .jtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .jic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--acbg,rgba(20,184,166,.1));}
+  .jic i{font-size:19px;color:var(--ac,#2DD4BF);}
+  .jnum{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:#334155;letter-spacing:.06em;}
+  .jt{font-family:'Syne',sans-serif;font-size:15px;font-weight:600;color:#F1F5F9;margin-bottom:6px;line-height:1.25;}
+  .jd{font-size:12.5px;color:#64748B;font-weight:300;line-height:1.55;}
+  .jopen{margin-top:14px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--ac,#2DD4BF);display:flex;align-items:center;gap:6px;opacity:.85;}
+  .jopen i{font-size:13px;}
+
+  /* accent variants */
+  .a-teal{--ac:#2DD4BF;--acbg:rgba(20,184,166,.1);}
+  .a-blue{--ac:#60A5FA;--acbg:rgba(59,130,246,.1);}
+  .a-indigo{--ac:#818CF8;--acbg:rgba(99,102,241,.1);}
+  .a-amber{--ac:#FCD34D;--acbg:rgba(245,158,11,.1);}
+  .a-pink{--ac:#F472B6;--acbg:rgba(236,72,153,.1);}
+  .a-violet{--ac:#A78BFA;--acbg:rgba(139,92,246,.1);}
+
+  .hubfoot{text-align:center;margin-top:36px;color:#334155;font-size:12px;}
+  .hubfoot b{color:#475569;font-weight:500;}
+
+  /* ════ POPOUT SYSTEM ════ */
+  .pov{position:fixed;inset:0;z-index:60;display:none;justify-content:center;align-items:flex-start;background:rgba(3,5,15,.82);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);overflow-y:auto;padding:40px 20px;}
+  .pov.open{display:flex;animation:fadeIn .22s ease;}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .popout{position:relative;width:100%;max-width:840px;margin:auto;background:#0A0D1F;border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:42px 38px 30px;box-shadow:0 36px 90px rgba(0,0,0,.6);animation:popIn .28s cubic-bezier(.2,.85,.25,1);}
+  .popout.wide{max-width:900px;}
+  @keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  .pclose{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:#94A3B8;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;z-index:2;}
+  .pclose:hover{background:rgba(255,255,255,.07);color:#F1F5F9;}
+  .pclose i{font-size:18px;}
+  .peyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;border-radius:99px;padding:5px 15px;margin-bottom:16px;}
+  .ptitle{font-family:'Syne',sans-serif;font-size:25px;font-weight:800;color:#F8FAFC;letter-spacing:-.025em;line-height:1.15;margin-bottom:12px;}
+  .plead{font-size:14.5px;color:#94A3B8;font-weight:300;line-height:1.75;}
+  .plead strong{color:#CBD5E1;font-weight:500;}
+
+  .pnav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);}
+  .pnav button{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#94A3B8;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;border-radius:10px;padding:9px 15px;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:7px;}
+  .pnav button:hover{background:rgba(255,255,255,.07);color:#F1F5F9;border-color:rgba(255,255,255,.16);}
+  .pnav .pcount{font-size:11px;color:#475569;letter-spacing:.16em;font-weight:600;}
+
+  /* ── shared content components ─── */
+  .zone{border-radius:18px;padding:22px;border:1px solid;position:relative;margin-top:22px;}
+  .zt{background:rgba(20,184,166,.02);border-color:rgba(20,184,166,.1);}
+  .zp{background:rgba(59,130,246,.02);border-color:rgba(59,130,246,.09);}
+  .zlabel{position:absolute;top:-12px;left:20px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;padding:3px 12px;border-radius:99px;background:#0A0D1F;}
+  .zt .zlabel{color:#14B8A6;border:1px solid rgba(20,184,166,.22);}
+  .zp .zlabel{color:#60A5FA;border:1px solid rgba(59,130,246,.22);}
+  .card{background:rgba(255,255,255,.024);border:1px solid rgba(255,255,255,.065);border-radius:13px;padding:18px;transition:transform .22s,border-color .22s;}
+  .cicon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:12px;}
+  .cicon i{font-size:17px;}
+  .ctitle{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:600;color:#F1F5F9;margin-bottom:4px;}
+  .cdesc{font-size:11.5px;color:#64748B;font-weight:300;margin-bottom:11px;line-height:1.55;}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;}
+  .tag{font-size:9.5px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.055);color:#64748B;}
+  .pr{display:flex;align-items:stretch;gap:14px;}
+  .pr .card{flex:1;}
+  .farrow{display:flex;flex-direction:column;align-items:center;justify-content:center;width:32px;gap:6px;}
+  .farrow-line{width:1px;flex:1;background:linear-gradient(to bottom,transparent,rgba(20,184,166,.4),transparent);}
+  .farrow i{font-size:17px;color:rgba(20,184,166,.45);}
+  .c-ai{flex:2.1!important;border-color:rgba(20,184,166,.3)!important;background:rgba(20,184,166,.04)!important;}
+  .connector{display:flex;flex-direction:column;align-items:center;padding:10px 0;}
+  .conn-line{width:1px;height:32px;background:linear-gradient(to bottom,rgba(20,184,166,.35),rgba(59,130,246,.35));}
+  .conn-label{font-size:10px;color:#334155;letter-spacing:.09em;text-transform:uppercase;margin-top:6px;}
+  .tree-svg{display:block;width:100%;overflow:visible;}
+  .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .c-auto{border-color:rgba(245,158,11,.18)!important;background:rgba(245,158,11,.03)!important;}
+  .auto-inner{display:flex;align-items:center;gap:14px;}
+  .auto-tags{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
+  .infra{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px;padding:12px 24px;background:rgba(255,255,255,.012);border:1px solid rgba(255,255,255,.04);border-radius:12px;}
+  .iitem{display:flex;align-items:center;gap:8px;font-size:11.5px;color:#475569;padding:4px 18px;}
+  .iitem i{font-size:14px;}
+  .isep{color:#1a2035;font-size:20px;}
+  .capt{font-size:12px;color:#64748B;font-weight:300;line-height:1.6;margin-top:13px;text-align:center;}
+  .capt b{color:#94A3B8;font-weight:500;}
+
+  /* phases */
+  .phases{margin-top:8px;display:flex;flex-direction:column;gap:12px;}
+  .phase{display:flex;gap:16px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:18px 20px;}
+  .phase .pnum{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .p0{border-left:2px solid #14B8A6;}.p0 .pnum{background:rgba(20,184,166,.12);color:#5EEAD4;}
+  .p1{border-left:2px solid #3B82F6;}.p1 .pnum{background:rgba(59,130,246,.12);color:#60A5FA;}
+  .p2{border-left:2px solid #8B5CF6;}.p2 .pnum{background:rgba(139,92,246,.12);color:#A78BFA;}
+  .pd{border-left:2px solid #475569;opacity:.82;}.pd .pnum{background:rgba(71,85,105,.18);color:#94A3B8;}
+  .phead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px;}
+  .pname{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:600;color:#F1F5F9;}
+  .pwhen{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748B;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);border-radius:99px;padding:2px 10px;}
+  .pdesc2{font-size:12.5px;color:#94A3B8;font-weight:300;line-height:1.6;}
+  .pdesc2 b{color:#CBD5E1;font-weight:500;}
+  .paraband{display:flex;margin-top:14px;border:1px dashed rgba(245,158,11,.3);border-radius:14px;overflow:hidden;background:rgba(245,158,11,.04);}
+  .paraband-tab{display:flex;align-items:center;justify-content:center;background:rgba(245,158,11,.1);padding:0 7px;flex-shrink:0;}
+  .paraband-tab span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#FCD34D;}
+  .paraband-body{padding:16px 18px;}
+  .paraband-title{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:600;color:#FCD34D;display:flex;align-items:center;gap:8px;margin-bottom:7px;}
+  .paraband-title i{font-size:15px;}
+  .paraband-desc{font-size:12.5px;color:#94A3B8;font-weight:300;line-height:1.6;}
+  .paraband-link{margin-top:11px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);color:#FCD34D;font-family:'DM Sans',sans-serif;font-size:11.5px;font-weight:500;border-radius:9px;padding:7px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .18s;}
+  .paraband-link:hover{background:rgba(245,158,11,.14);}
+  .paraband-link i{font-size:13px;}
+
+  /* parallel lanes */
+  .lanes{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+  .lane{border-radius:14px;padding:16px 18px;border:1px solid;}
+  .lane-app{background:rgba(59,130,246,.04);border-color:rgba(59,130,246,.18);}
+  .lane-out{background:rgba(245,158,11,.04);border-color:rgba(245,158,11,.22);}
+  .lane-h{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:11px;display:flex;align-items:center;gap:8px;}
+  .lane-app .lane-h{color:#60A5FA;}.lane-out .lane-h{color:#FCD34D;}
+  .lane-steps{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .lstep{font-size:11.5px;color:#CBD5E1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:7px 11px;}
+  .lstep.crit{border-color:rgba(245,158,11,.45);color:#FCD34D;background:rgba(245,158,11,.08);font-weight:500;}
+  .larrow{color:#475569;font-size:12px;}
+  .converge{text-align:center;margin-top:14px;font-size:13px;color:#5EEAD4;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .converge i{font-size:15px;}
+  .ctree{margin-top:22px;background:rgba(255,255,255,.018);border:1px solid rgba(255,255,255,.05);border-radius:13px;padding:18px 20px;}
+  .ctree-h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#64748B;font-weight:600;margin-bottom:13px;}
+  .ctitem{display:flex;align-items:center;gap:10px;font-size:13px;color:#94A3B8;font-weight:300;padding:5px 0;}
+  .ctitem i{font-size:15px;color:#475569;flex-shrink:0;}
+  .ctitem.crit{color:#FCD34D;font-weight:500;}.ctitem.crit i{color:#FCD34D;}
+  .ctitem .ctag{margin-left:auto;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#FCD34D;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:99px;padding:2px 9px;}
+
+  /* risk */
+  .risk{margin-top:8px;background:linear-gradient(135deg,rgba(245,158,11,.06),rgba(236,72,153,.04));border:1px solid rgba(245,158,11,.22);border-radius:16px;padding:24px;}
+  .risk-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .risk-ic{width:40px;height:40px;border-radius:11px;background:rgba(245,158,11,.14);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .risk-ic i{font-size:20px;color:#FCD34D;}
+  .risk-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:#FCD34D;}
+  .risk p{font-size:13.5px;color:#CBD5E1;font-weight:300;line-height:1.75;margin-bottom:12px;}
+  .risk p:last-of-type{margin-bottom:0;}
+  .risk b{color:#FDE68A;font-weight:600;}
+  .risk-fix{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+  .fixpill{font-size:12px;color:#FCD34D;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.25);border-radius:99px;padding:6px 14px;display:flex;align-items:center;gap:7px;}
+  .fixpill i{font-size:13px;}
+
+  /* questions */
+  .qnote{font-size:12.5px;color:#64748B;font-weight:300;line-height:1.6;margin-top:6px;margin-bottom:18px;background:rgba(59,130,246,.04);border:1px solid rgba(59,130,246,.12);border-radius:12px;padding:13px 16px;}
+  .qnote b{color:#93C5FD;font-weight:500;}
+  .qlist{display:flex;flex-direction:column;gap:11px;counter-reset:q;}
+  .q{display:flex;gap:15px;background:rgba(255,255,255,.022);border:1px solid rgba(255,255,255,.06);border-radius:13px;padding:16px 18px;transition:border-color .2s,transform .2s;}
+  .q:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.13);}
+  .qnum{counter-increment:q;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:#475569;width:24px;flex-shrink:0;}
+  .qnum::before{content:counter(q,decimal-leading-zero);}
+  .qtop{display:flex;align-items:center;gap:10px;margin-bottom:5px;flex-wrap:wrap;}
+  .qt{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:600;color:#F1F5F9;}
+  .owner{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;border-radius:99px;padding:3px 10px;flex-shrink:0;}
+  .o-client{color:#A78BFA;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.25);}
+  .o-joint{color:#FCD34D;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);}
+  .qd{font-size:12.5px;color:#94A3B8;font-weight:300;line-height:1.6;}
+  .qd em{color:#64748B;font-style:normal;font-size:11.5px;}
+  .settled{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.06);}
+  .settled .sh{width:100%;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#64748B;font-weight:600;margin-bottom:4px;}
+  .schip{font-size:11.5px;color:#5EEAD4;background:rgba(20,184,166,.08);border:1px solid rgba(20,184,166,.22);border-radius:99px;padding:5px 12px;display:flex;align-items:center;gap:6px;}
+  .schip i{font-size:13px;}
+
+  @media(max-width:760px){
+    body{padding:32px 16px 50px;}
+    h1{font-size:28px;}
+    .journey{grid-template-columns:1fr;}
+    .funnel{flex-direction:column;}.fchev{transform:rotate(90deg);justify-content:center;}
+    .pg{grid-template-columns:1fr;}
+    .pr{flex-direction:column;}.farrow{flex-direction:row;height:32px;width:auto;}
+    .auto-inner{flex-direction:column;align-items:flex-start;}.auto-tags{margin-left:0;}
+    .popout{padding:36px 20px 26px;}
+    .ptitle{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg"><div class="bg-grid"></div><div class="bg-glow"></div><div class="bg-glow2"></div></div>
+
+<div class="wrap">
+
+  <!-- ════ HUB ════ -->
+  <div class="hub-hd">
+    <div class="badge"><span class="bdot"></span>App scoping session</div>
+    <h1>Grant Intelligence Platform</h1>
+    <p class="sub">Here's what we're building together. We'll open each piece one at a time — <b>tap a card to talk it through</b>.</p>
+  </div>
+
+  <div class="concept">
+    <div class="clabel">The concept in one breath</div>
+    <p>An AI front door that qualifies the lead before you ever touch it. A business gets an instant, credible read on which Singapore grants it's eligible for — value, likelihood, timeline — and only when it hits <b>"Proceed"</b> does it surface to you as a warm, pre-qualified engagement. It replaces the manual data-gathering and templated proposals, and doubles as living proof you <b>run</b> on AI rather than just talk about it.</p>
+    <div class="funnel">
+      <div class="fstep"><i class="ti ti-broadcast"></i><div class="fn">Reach</div><div class="ft">Outreach / inbound</div></div>
+      <div class="fchev"><i class="ti ti-chevron-right"></i></div>
+      <div class="fstep"><i class="ti ti-click"></i><div class="fn">Hook</div><div class="ft">Eligibility teaser</div></div>
+      <div class="fchev"><i class="ti ti-chevron-right"></i></div>
+      <div class="fstep"><i class="ti ti-brain"></i><div class="fn">Match</div><div class="ft">Score &amp; rank</div></div>
+      <div class="fchev"><i class="ti ti-chevron-right"></i></div>
+      <div class="fstep"><i class="ti ti-user-check"></i><div class="fn">Convert</div><div class="ft">Claim profile + Proceed</div></div>
+      <div class="fchev"><i class="ti ti-chevron-right"></i></div>
+      <div class="fstep"><i class="ti ti-file-check"></i><div class="fn">Deliver</div><div class="ft">Document workflow</div></div>
+    </div>
+  </div>
+
+  <div class="jlabel">Our journey today</div>
+  <div class="journey">
+
+    <div class="jcard a-blue" onclick="openPop('p-arch')">
+      <div class="jtop"><div class="jic"><i class="ti ti-sitemap"></i></div><div class="jnum">01</div></div>
+      <div class="jt">Architectural framework</div>
+      <div class="jd">The full platform shape — how every layer fits together.</div>
+      <div class="jopen"><i class="ti ti-arrow-up-right"></i> Open</div>
+    </div>
+
+    <div class="jcard a-teal" onclick="openPop('p-outreach')">
+      <div class="jtop"><div class="jic"><i class="ti ti-broadcast"></i></div><div class="jnum">02</div></div>
+      <div class="jt">Outreach &amp; inbound</div>
+      <div class="jd">How businesses arrive — cold outreach at scale plus the inbound eligibility hook.</div>
+      <div class="jopen"><i class="ti ti-arrow-up-right"></i> Open</div>
+    </div>
+
+    <div class="jcard a-violet" onclick="openPop('p-pathway')">
+      <div class="jtop"><div class="jic"><i class="ti ti-stack-2"></i></div><div class="jnum">03</div></div>
+      <div class="jt">What ships when</div>
+      <div class="jd">The build pathway — momentum first, depth second.</div>
+      <div class="jopen"><i class="ti ti-arrow-up-right"></i> Open</div>
+    </div>
+
+    <div class="jcard a-amber" onclick="openPop('p-parallel')">
+      <div class="jtop"><div class="jic"><i class="ti ti-git-branch"></i></div><div class="jnum">04</div></div>
+      <div class="jt">Parallel track</div>
+      <div class="jd">The outreach build &amp; its critical path — why domain warm-up starts day one.</div>
+      <div class="jopen"><i class="ti ti-arrow-up-right"></i> Open</div>
+    </div>
+
+    <div class="jcard a-pink" onclick="openPop('p-scoring')">
+      <div class="jtop"><div class="jic"><i class="ti ti-target-arrow"></i></div><div class="jnum">05</div></div>
+      <div class="jt">Scoring</div>
+      <div class="jd">The one thing to get right before it scales — credibility is everything.</div>
+      <div class="jopen"><i class="ti ti-arrow-up-right"></i> Open</div>
+    </div>
+
+    <div class="jcard a-teal" onclick="openPop('p-decisions')" style="--ac:#FCD34D;--acbg:rgba(245,158,11,.1);">
+      <div class="jtop"><div class="jic"><i class="ti ti-list-check"></i></div><div class="jnum">06</div></div>
+      <div class="jt">Decisions to make today</div>
+      <div class="jd">The calls still genuinely open — what we lock on this call.</div>
+      <div class="jopen"><i class="ti ti-arrow-up-right"></i> Open</div>
+    </div>
+
+  </div>
+
+  <div class="hubfoot"><b>Grant Intelligence Platform</b> — Prepared by REMAP for Sharon Neo</div>
+
+</div>
+
+
+<!-- ════════ POPOUTS ════════ -->
+
+<!-- 02 · OUTREACH & INBOUND -->
+<div class="pov" id="p-outreach">
+  <div class="popout">
+    <button class="pclose" onclick="closePop()"><i class="ti ti-x"></i></button>
+    <div class="peyebrow" style="color:#2DD4BF;background:rgba(20,184,166,.08);border:1px solid rgba(20,184,166,.22)"><i class="ti ti-broadcast" style="font-size:13px"></i> 02 · Outreach &amp; inbound</div>
+    <div class="ptitle">Two ways in — both land on the same hook</div>
+    <p class="plead">Whether we go and find them or they come to us, every business hits the same moment: an instant, personalised read on the grants they could win. The deliberate <strong>incomplete</strong> result — "we've assessed you from your website and LinkedIn, we just need a few documents to firm up the numbers" — is what pulls them in to claim a profile.</p>
+
+    <div class="zone zt" style="margin-top:24px;">
+      <div class="zlabel">Acquisition</div>
+      <div class="pr">
+        <div class="card c-auto" style="margin-top:0;">
+          <div class="cicon" style="background:rgba(245,158,11,.09)"><i class="ti ti-broadcast" style="color:#FCD34D"></i></div>
+          <div class="ctitle" style="color:#FCD34D">Cold outreach</div>
+          <div class="cdesc">Scrape ~200k SG businesses via Apollo + Apify, enrich, then a personalised "you're eligible for X grants" email that drives them to claim a profile</div>
+          <div class="tags"><span class="tag">Apollo</span><span class="tag">Apify</span><span class="tag">10k batches</span></div>
+        </div>
+        <div class="card">
+          <div class="cicon" style="background:rgba(20,184,166,.09)"><i class="ti ti-world" style="color:#14B8A6"></i></div>
+          <div class="ctitle">Inbound</div>
+          <div class="cdesc">Public site with an eligibility teaser widget — URL in, partial match out, email capture. A real link to put in front of anyone</div>
+          <div class="tags"><span class="tag">Public site</span><span class="tag">Teaser widget</span><span class="tag">Lead capture</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="connector"><div class="conn-line"></div><div class="conn-label">Both → claim your profile</div></div>
+
+    <div class="card c-ai" style="flex:none;">
+      <div class="cicon" style="background:rgba(20,184,166,.1)"><i class="ti ti-brain" style="color:#2DD4BF"></i></div>
+      <div class="ctitle" style="color:#5EEAD4">AI eligibility engine</div>
+      <div class="cdesc">Match, score and rank across 30–50 Singapore programmes — value, approval likelihood and timeline, returned instantly</div>
+      <div class="tags"><span class="tag" style="border-color:rgba(20,184,166,.22);color:#2DD4BF">Approval likelihood</span><span class="tag" style="border-color:rgba(20,184,166,.22);color:#2DD4BF">Ranked results</span></div>
+    </div>
+
+    <div class="pnav">
+      <button onclick="openPop('p-arch')"><i class="ti ti-arrow-left"></i> Architecture</button>
+      <span class="pcount">02 / 06</span>
+      <button onclick="openPop('p-pathway')">What ships when <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- 01 · ARCHITECTURE -->
+<div class="pov" id="p-arch">
+  <div class="popout wide">
+    <button class="pclose" onclick="closePop()"><i class="ti ti-x"></i></button>
+    <div class="peyebrow" style="color:#60A5FA;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.22)"><i class="ti ti-sitemap" style="font-size:13px"></i> 01 · Architectural framework</div>
+    <div class="ptitle">The shape we're proposing</div>
+    <p class="plead">How the pieces fit together. We'll walk it and agree it before anyone writes code — nothing here is locked until you're happy with it.</p>
+
+    <!-- acquisition strip -->
+    <div class="zone" style="background:rgba(245,158,11,.02);border:1px dashed rgba(245,158,11,.22);">
+      <div class="zlabel" style="color:#FCD34D;border:1px solid rgba(245,158,11,.28);">Acquisition · built separately, runs in parallel</div>
+      <div class="card c-auto" style="margin-top:0;">
+        <div class="auto-inner">
+          <div class="cicon" style="background:rgba(245,158,11,.09);margin-bottom:0"><i class="ti ti-broadcast" style="color:#FCD34D"></i></div>
+          <div>
+            <div class="ctitle" style="color:#FCD34D">Outreach engine</div>
+            <div class="cdesc" style="margin-bottom:0">Apollo + Apify scrape · enrich · personalised cold outreach in 10k batches · drives traffic to the public site</div>
+          </div>
+          <div class="auto-tags"><span class="tag" style="border-color:rgba(245,158,11,.22);color:#FCD34D">Apollo</span><span class="tag" style="border-color:rgba(245,158,11,.22);color:#FCD34D">Apify</span><span class="tag" style="border-color:rgba(245,158,11,.22);color:#FCD34D">Domain warm-up</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="connector"><div class="conn-line"></div><div class="conn-label">Drives traffic to the front door</div></div>
+
+    <!-- public layer -->
+    <div class="zone zt">
+      <div class="zlabel">Public layer</div>
+      <div class="pr">
+        <div class="card">
+          <div class="cicon" style="background:rgba(20,184,166,.09)"><i class="ti ti-world" style="color:#14B8A6"></i></div>
+          <div class="ctitle">Public website</div>
+          <div class="cdesc">Anonymous business intake — no login, no friction</div>
+          <div class="tags"><span class="tag">Business profile</span><span class="tag">Lead capture</span></div>
+        </div>
+        <div class="farrow"><div class="farrow-line"></div><i class="ti ti-arrow-right"></i><div class="farrow-line"></div></div>
+        <div class="card c-ai">
+          <div class="cicon" style="background:rgba(20,184,166,.1)"><i class="ti ti-brain" style="color:#2DD4BF"></i></div>
+          <div class="ctitle" style="color:#5EEAD4">AI eligibility engine</div>
+          <div class="cdesc">Match, score and rank across 30–50 Singapore programmes using RAG retrieval</div>
+          <div class="tags"><span class="tag" style="border-color:rgba(20,184,166,.22);color:#2DD4BF">Approval likelihood</span><span class="tag" style="border-color:rgba(20,184,166,.22);color:#2DD4BF">Ranked results</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="connector"><div class="conn-line"></div><div class="conn-label">Lead captured + eligibility scored</div></div>
+
+    <!-- platform layer -->
+    <div class="zone zp">
+      <div class="zlabel">Platform layer</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="card" style="border-color:rgba(99,102,241,.25);background:rgba(99,102,241,.04);">
+          <div class="cicon" style="background:rgba(99,102,241,.1)"><i class="ti ti-user-circle" style="color:#818CF8"></i></div>
+          <div class="ctitle" style="color:#A5B4FC">Client portal</div>
+          <div class="cdesc">Authenticated — claim profile, see matched grants, upload documents, track status</div>
+          <div class="tags"><span class="tag" style="border-color:rgba(99,102,241,.22);color:#818CF8">Authenticated</span><span class="tag" style="border-color:rgba(99,102,241,.22);color:#818CF8">Doc upload</span></div>
+        </div>
+        <div class="card" style="border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.04);">
+          <div class="cicon" style="background:rgba(245,158,11,.1)"><i class="ti ti-plug-connected" style="color:#FCD34D"></i></div>
+          <div class="ctitle" style="color:#FCD34D">Provider interface <span style="font-size:8.5px;font-weight:600;letter-spacing:.08em;color:#FCD34D;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.28);border-radius:99px;padding:2px 8px;margin-left:3px;vertical-align:middle;">LATER</span></div>
+          <div class="cdesc">An area inside the portal: providers load grant details, your team audits &amp; reviews, then it crosses to the client side. Air-gapped.</div>
+          <div class="tags"><span class="tag" style="border-color:rgba(245,158,11,.22);color:#FCD34D">Providers load</span><span class="tag" style="border-color:rgba(245,158,11,.22);color:#FCD34D">You curate</span></div>
+        </div>
+      </div>
+
+      <svg class="tree-svg" height="22" viewBox="0 0 100 22" preserveAspectRatio="none" style="margin:4px 0;opacity:.22">
+        <line x1="50" y1="0" x2="50" y2="11" stroke="#3B82F6" stroke-width="0.8"/>
+        <line x1="17" y1="11" x2="83" y2="11" stroke="#3B82F6" stroke-width="0.8"/>
+        <line x1="17" y1="11" x2="17" y2="22" stroke="#3B82F6" stroke-width="0.8"/>
+        <line x1="50" y1="11" x2="50" y2="22" stroke="#3B82F6" stroke-width="0.8"/>
+        <line x1="83" y1="11" x2="83" y2="22" stroke="#3B82F6" stroke-width="0.8"/>
+      </svg>
+
+      <div class="pg">
+        <div class="card">
+          <div class="cicon" style="background:rgba(59,130,246,.09)"><i class="ti ti-database" style="color:#60A5FA"></i></div>
+          <div class="ctitle">Grants database</div>
+          <div class="cdesc">30–50 Singapore programmes, kept current</div>
+          <div class="tags"><span class="tag">Enterprise SG</span><span class="tag">IMDA</span><span class="tag">WSG</span></div>
+        </div>
+        <div class="card">
+          <div class="cicon" style="background:rgba(139,92,246,.09)"><i class="ti ti-file-text" style="color:#A78BFA"></i></div>
+          <div class="ctitle">Document workflow</div>
+          <div class="cdesc">Client uploads, AI review, consultant compiles and submits</div>
+          <div class="tags"><span class="tag">Client upload</span><span class="tag">AI review</span></div>
+        </div>
+        <div class="card">
+          <div class="cicon" style="background:rgba(236,72,153,.09)"><i class="ti ti-layout-kanban" style="color:#F472B6"></i></div>
+          <div class="ctitle">Consultant CRM</div>
+          <div class="cdesc">Trello pipeline + Postgres enrichment, two-way synced</div>
+          <div class="tags"><span class="tag">Trello</span><span class="tag">Postgres</span></div>
+        </div>
+      </div>
+
+      <svg class="tree-svg" height="22" viewBox="0 0 100 22" preserveAspectRatio="none" style="margin:4px 0;opacity:.2">
+        <line x1="17" y1="0" x2="17" y2="11" stroke="#F59E0B" stroke-width="0.8"/>
+        <line x1="50" y1="0" x2="50" y2="11" stroke="#F59E0B" stroke-width="0.8"/>
+        <line x1="83" y1="0" x2="83" y2="11" stroke="#F59E0B" stroke-width="0.8"/>
+        <line x1="17" y1="11" x2="83" y2="11" stroke="#F59E0B" stroke-width="0.8"/>
+        <line x1="50" y1="11" x2="50" y2="22" stroke="#F59E0B" stroke-width="0.8"/>
+      </svg>
+
+      <div class="card c-auto">
+        <div class="auto-inner">
+          <div class="cicon" style="background:rgba(245,158,11,.09);margin-bottom:0"><i class="ti ti-refresh" style="color:#FCD34D"></i></div>
+          <div>
+            <div class="ctitle" style="color:#FCD34D">Automation layer</div>
+            <div class="cdesc" style="margin-bottom:0">Intake routing · notifications · deadline alerts · status triggers · document reminders</div>
+          </div>
+          <div class="auto-tags"><span class="tag" style="border-color:rgba(245,158,11,.22);color:#FCD34D">n8n</span><span class="tag" style="border-color:rgba(245,158,11,.22);color:#FCD34D">Event-driven</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="capt"><i class="ti ti-shield-lock" style="color:#FCD34D;font-size:13px;vertical-align:middle;"></i> &nbsp;<b>Provider flow:</b> providers load → your team audits &amp; reviews → anonymised card crosses to the client side</p>
+
+    <div class="infra">
+      <div class="iitem"><i class="ti ti-server" style="color:#14B8A6"></i> Hosted by REMAP</div>
+      <span class="isep">·</span>
+      <div class="iitem"><i class="ti ti-bolt" style="color:#60A5FA"></i> AI tokens → client</div>
+      <span class="isep">·</span>
+      <div class="iitem"><i class="ti ti-shield-check" style="color:#A78BFA"></i> Client owns IP</div>
+    </div>
+
+    <div class="pnav">
+      <button onclick="closePop()"><i class="ti ti-layout-grid"></i> Overview</button>
+      <span class="pcount">01 / 06</span>
+      <button onclick="openPop('p-outreach')">Outreach <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- 03 · PATHWAY -->
+<div class="pov" id="p-pathway">
+  <div class="popout">
+    <button class="pclose" onclick="closePop()"><i class="ti ti-x"></i></button>
+    <div class="peyebrow" style="color:#A78BFA;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.22)"><i class="ti ti-stack-2" style="font-size:13px"></i> 03 · What ships when</div>
+    <div class="ptitle">Momentum first, depth second</div>
+    <p class="plead">The wedge against competitors who have partnerships but no working product is <strong>something live, fast</strong> — a branded, demonstrable front end early, then the engine and back office behind it.</p>
+
+    <div class="phases" style="margin-top:24px;">
+      <div class="phase p0">
+        <div class="pnum">0</div>
+        <div>
+          <div class="phead"><span class="pname">Live front door</span><span class="pwhen">Week 1</span></div>
+          <div class="pdesc2">Data gathering + a branded public site with the <b>eligibility teaser widget</b>. A "claim your profile" landing for the outreach to point at — a real link to put in front of people immediately.</div>
+        </div>
+      </div>
+      <div class="phase p1">
+        <div class="pnum">1</div>
+        <div>
+          <div class="phead"><span class="pname">The engine + portal</span><span class="pwhen">Weeks 2–4</span></div>
+          <div class="pdesc2">Grants database + <b>matching &amp; scoring engine</b> (the credibility core), authenticated client portal with ranked results and "Proceed", consultant notification on intent.</div>
+        </div>
+      </div>
+      <div class="phase p2">
+        <div class="pnum">2</div>
+        <div>
+          <div class="phead"><span class="pname">Back office, provider &amp; reach</span><span class="pwhen">Month 2</span></div>
+          <div class="pdesc2"><b>Document workflow engine</b>, Trello + Postgres CRM layer, the <b>provider interface</b> tacked onto the portal, and the outreach engine going live now its domains are warm.</div>
+        </div>
+      </div>
+      <div class="phase pd">
+        <div class="pnum"><i class="ti ti-clock-pause" style="font-size:15px"></i></div>
+        <div>
+          <div class="phead"><span class="pname">Deferred — revisit after feedback</span><span class="pwhen">Not MVP</span></div>
+          <div class="pdesc2">Automated grant de-anonymisation &amp; matching, the referral-cut marketplace, on-platform payment + signing. <em style="color:#64748B;">Matching stays manual for MVP — the provider interface feeds data, you choose what crosses.</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="paraband">
+      <div class="paraband-tab"><span>In parallel</span></div>
+      <div class="paraband-body">
+        <div class="paraband-title"><i class="ti ti-broadcast"></i> Outreach engine — built alongside, from week one</div>
+        <div class="paraband-desc">A second track runs concurrently with the app build: Apollo / Apify setup → domain warm-up (1–2 months) → live in Phase 2. It starts day one so it's ready to send the moment the portal goes live, rather than holding up launch.</div>
+        <button class="paraband-link" onclick="openPop('p-parallel')">See the parallel track <i class="ti ti-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="pnav">
+      <button onclick="openPop('p-outreach')"><i class="ti ti-arrow-left"></i> Outreach</button>
+      <span class="pcount">03 / 06</span>
+      <button onclick="openPop('p-parallel')">Parallel track <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- 04 · PARALLEL TRACK -->
+<div class="pov" id="p-parallel">
+  <div class="popout">
+    <button class="pclose" onclick="closePop()"><i class="ti ti-x"></i></button>
+    <div class="peyebrow" style="color:#FCD34D;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22)"><i class="ti ti-git-branch" style="font-size:13px"></i> 04 · Parallel track</div>
+    <div class="ptitle">The outreach build runs alongside — from day one</div>
+    <p class="plead">The outreach engine is built <strong>separately and in parallel</strong> with the app, not after it. Cold sending at this volume needs domains warmed over <strong>one to two months</strong> — so warm-up has to start immediately, or it becomes the thing that holds up launch.</p>
+
+    <div class="lanes" style="margin-top:24px;">
+      <div class="lane lane-app">
+        <div class="lane-h"><i class="ti ti-app-window"></i> App build</div>
+        <div class="lane-steps">
+          <span class="lstep">Front door</span><span class="larrow">→</span>
+          <span class="lstep">Engine + portal</span><span class="larrow">→</span>
+          <span class="lstep">Back office</span>
+        </div>
+      </div>
+      <div class="lane lane-out">
+        <div class="lane-h"><i class="ti ti-broadcast"></i> Outreach build · parallel</div>
+        <div class="lane-steps">
+          <span class="lstep">Apollo / Apify setup</span><span class="larrow">→</span>
+          <span class="lstep crit">Domain warm-up · 1–2 months</span><span class="larrow">→</span>
+          <span class="lstep">Ready to send</span>
+        </div>
+      </div>
+    </div>
+    <div class="converge"><i class="ti ti-arrow-merge"></i> Both converge → portal live → first batch send</div>
+
+    <div class="ctree">
+      <div class="ctree-h">Critical component tree</div>
+      <div class="ctitem"><i class="ti ti-table-export"></i> Apollo export — business URLs &amp; key contacts</div>
+      <div class="ctitem"><i class="ti ti-brand-linkedin"></i> Apify — LinkedIn enrichment &amp; verification</div>
+      <div class="ctitem crit"><i class="ti ti-world-bolt"></i> ~10 look-alike domains, warmed over 1–2 months <span class="ctag">Critical path</span></div>
+      <div class="ctitem"><i class="ti ti-mail-cog"></i> Spam &amp; deliverability guardrails — staged sending, reminders</div>
+      <div class="ctitem"><i class="ti ti-coin"></i> Monthly tooling cost — Apollo, Apify, domains &amp; mailboxes</div>
+    </div>
+
+    <div class="pnav">
+      <button onclick="openPop('p-pathway')"><i class="ti ti-arrow-left"></i> What ships when</button>
+      <span class="pcount">04 / 06</span>
+      <button onclick="openPop('p-scoring')">Scoring <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- 05 · SCORING -->
+<div class="pov" id="p-scoring">
+  <div class="popout">
+    <button class="pclose" onclick="closePop()"><i class="ti ti-x"></i></button>
+    <div class="peyebrow" style="color:#F472B6;background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.22)"><i class="ti ti-target-arrow" style="font-size:13px"></i> 05 · Scoring</div>
+    <div class="ptitle">The score has to be right before it scales</div>
+
+    <div class="risk" style="margin-top:22px;">
+      <div class="risk-head">
+        <div class="risk-ic"><i class="ti ti-target-arrow"></i></div>
+        <div class="risk-title">Scoring credibility = brand credibility</div>
+      </div>
+      <p>The whole funnel rests on the eligibility read being trustworthy. <b>"You qualify for 6 grants, 80% likelihood"</b> sent to thousands of businesses is powerful when it's accurate — and actively damaging when it isn't, in a market already wary of over-promising grant sellers.</p>
+      <p>So two commitments: ground the score in <b>real historical win/loss data</b> rather than a guess, and stage the reach — <b>conservative framing</b> ("you may be eligible") and a <b>small test batch</b> before any large send.</p>
+      <div class="risk-fix">
+        <span class="fixpill"><i class="ti ti-database-cog"></i> Calibrate on past outcomes</span>
+        <span class="fixpill"><i class="ti ti-flask"></i> Test batch before scale</span>
+        <span class="fixpill"><i class="ti ti-refresh-dot"></i> Keep grant data fresh</span>
+      </div>
+    </div>
+
+    <div class="pnav">
+      <button onclick="openPop('p-parallel')"><i class="ti ti-arrow-left"></i> Parallel track</button>
+      <span class="pcount">05 / 06</span>
+      <button onclick="openPop('p-decisions')">Decisions <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- 06 · DECISIONS -->
+<div class="pov" id="p-decisions">
+  <div class="popout">
+    <button class="pclose" onclick="closePop()"><i class="ti ti-x"></i></button>
+    <div class="peyebrow" style="color:#FCD34D;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.22)"><i class="ti ti-list-check" style="font-size:13px"></i> 06 · Decisions to make today</div>
+    <div class="ptitle">The calls still genuinely open</div>
+    <div class="qnote"><b>Who drives the answer —</b> <span style="color:#A78BFA">Sharon</span> (your call / your IP) · <span style="color:#FCD34D">Joint</span> (decide together now).</div>
+
+    <div class="qlist">
+      <div class="q"><div class="qnum"></div><div><div class="qtop"><span class="qt">Grant data — where does it come from?</span><span class="owner o-client">Sharon</span></div><div class="qd">Do you already hold the 30–50 programmes structured (a sheet / repository), or are we compiling and scraping it? And who keeps it current?</div></div></div>
+      <div class="q"><div class="qnum"></div><div><div class="qtop"><span class="qt">What is "approval likelihood" based on?</span><span class="owner o-client">Sharon</span></div><div class="qd">A calibrated model or an MVP heuristic? Do you have years of win/loss history we can calibrate against? What inputs drive it? <em>This is the question the whole funnel hangs on.</em></div></div></div>
+      <div class="q"><div class="qnum"></div><div><div class="qtop"><span class="qt">Eligibility logic — the read &amp; the key points</span><span class="owner o-joint">Joint</span></div><div class="qd">From a website + LinkedIn alone, what's knowable vs. what needs financials/headcount/hiring plans? What are the key matching points the algorithm weighs?</div></div></div>
+      <div class="q"><div class="qnum"></div><div><div class="qtop"><span class="qt">Anonymisation rule for grant cards</span><span class="owner o-joint">Joint</span></div><div class="qd">What gets masked to stop clients going direct — grant name, agency, amount-shown-but-source-hidden? Manual matching for MVP.</div></div></div>
+      <div class="q"><div class="qnum"></div><div><div class="qtop"><span class="qt">Commercial flow on "Proceed"</span><span class="owner o-client">Sharon</span></div><div class="qd">What do you charge — retainer, success-fee %, fixed? Does the portal show pricing and take payment, or just notify you to close manually?</div></div></div>
+      <div class="q"><div class="qnum"></div><div><div class="qtop"><span class="qt">Document workflow — templates &amp; checklist</span><span class="owner o-client">Sharon</span></div><div class="qd">The actual proposal templates and criteria the AI validates against, plus any past reports/submissions per client for multi-grant memory. Longest-lead item.</div></div></div>
+      <div class="q"><div class="qnum"></div><div><div class="qtop"><span class="qt">Portal loading — what we collect, what's automated</span><span class="owner o-joint">Joint</span></div><div class="qd">Decided: clients claim a profile and upload into the portal, pre-populated with matched grants. Open: which documents we ask for, and what's automated vs. a manual consultant match.</div></div></div>
+    </div>
+
+    <div class="settled">
+      <div class="sh">Already settled</div>
+      <span class="schip"><i class="ti ti-check"></i> Provider interface — in the portal, later</span>
+      <span class="schip"><i class="ti ti-check"></i> CRM — Trello + Postgres</span>
+      <span class="schip"><i class="ti ti-check"></i> Outreach — parallel track</span>
+      <span class="schip"><i class="ti ti-check"></i> Doc loading — via portal</span>
+    </div>
+
+    <div class="pnav">
+      <button onclick="openPop('p-scoring')"><i class="ti ti-arrow-left"></i> Scoring</button>
+      <span class="pcount">06 / 06</span>
+      <button onclick="closePop()"><i class="ti ti-layout-grid"></i> Overview</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  function openPop(id){
+    document.querySelectorAll('.pov').forEach(o=>o.classList.remove('open'));
+    var el=document.getElementById(id);
+    if(!el) return;
+    el.classList.add('open');
+    el.scrollTop=0;
+    document.body.classList.add('noscroll');
+  }
+  function closePop(){
+    document.querySelectorAll('.pov').forEach(o=>o.classList.remove('open'));
+    document.body.classList.remove('noscroll');
+  }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') closePop(); });
+  document.querySelectorAll('.pov').forEach(function(o){
+    o.addEventListener('click',function(e){ if(e.target===o) closePop(); });
+  });
+</script>
+
+</body>
+</html>
